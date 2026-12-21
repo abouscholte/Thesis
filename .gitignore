@@ -54,3 +54,6 @@ outputs/final_evaluation/predictions/**/*.csv.gz
 
 # Thesis writing stays local
 /writing/
+
+# Personal planning file
+/Thesis resit task list.xlsx
