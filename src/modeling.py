@@ -1,3 +1,11 @@
+"""
+This file contains functions used to build, tune, and test the models: logistic regression,
+random forest, and xgboost. These functions are used by notebook 8.
+
+All models go through the same functions, so they are trained and tested in the same
+way and can be compared fairly.
+"""
+
 from pathlib import Path
 import hashlib
 import json
@@ -17,18 +25,29 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBClassifier
 
+# Origin is left out on purpose: models must work for airports they have not seen before
 CATEGORICAL = ["Reporting_Airline", "Dest", "Month", "DayOfWeek", "departure_hour"]
 NUMERIC = ["Distance"]
 WEATHER = ["temperature", "dew_point_temperature", "wind_speed", "visibility"]
 METRICS = ["average_precision", "roc_auc", "log_loss"]
 
 def make_model(family, with_weather=False):
+    """
+    Builds the preparation steps and one of the three models.
+    Categorical features are one-hot encoded and numerical features are scaled.
+    For weather, missing values are filled with the median of the training data. 
+
+    Inputs are the model family and whether weather is used.
+    Returns the model and the columns it uses.
+    """
     numeric = NUMERIC + WEATHER if with_weather else NUMERIC
 
-    numeric_prepreration = make_pipeline(SimpleImputer(strategy="median", add_indicator=True), StandardScaler()) if with_weather else StandardScaler()
+    # Fill missing weather with the training median and tell the model that it was missing.
+    numeric_preparation = make_pipeline(SimpleImputer(strategy="median", add_indicator=True), StandardScaler()) if with_weather else StandardScaler()
 
+    # A new airport can have airlines or destinations that are not in the training data
     preprocessing = ColumnTransformer([("categorical", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL),
-                                       ("numeric", numeric_prepreration, numeric)])
+                                       ("numeric", numeric_preparation, numeric)])
 
     if family == "logistic":
         estimator = LogisticRegression(max_iter=1000)
@@ -56,7 +75,7 @@ def make_model(family, with_weather=False):
         )
 
     else:
-        raise ValueError(f"Unkown model family: {family}")
+        raise ValueError(f"Unknown model family: {family}")
 
     return make_pipeline(preprocessing, estimator), CATEGORICAL + numeric
 
@@ -82,6 +101,15 @@ CANDIDATES = {
 }
 
 def evaluate_airports(data, estimator, columns, test_airport):
+    """
+    Trains a model on eight airports (January-September) and validates on the ninth (October-December),
+    once for each of the nine airports that are not the test airport.
+    Uses 2024 data only.
+
+    Inputs are the data, estimator (the model), the columns, and test airport.
+    Returns a dataframe with the number of flights, delay rate, average precision,
+    ROC-AUC, and logistic loss for each validation airport.
+    """
     assert data["FlightDate"].dt.year.eq(2024).all()
     assert data["Origin"].nunique() == 10
     assert test_airport in set(data["Origin"])
@@ -90,10 +118,13 @@ def evaluate_airports(data, estimator, columns, test_airport):
     scores = []
 
     for airport in sorted(development["Origin"].unique()):
+        # Train on Jan - Sep and validate on Oct - Dec. This is like predicting the future.
+        # Downside is that the settings are chosen on autumn/early winter only.
         source = development.loc[development["Origin"].ne(airport) & development["FlightDate"].lt("2024-10-01")]
         target = development.loc[development["Origin"].eq(airport) & development["FlightDate"].ge("2024-10-01")]
 
         assert len(source) > 0 and len(target) > 0
+        # 10 airports minus the test and validation airports
         assert source["Origin"].nunique() == 8
         assert set(source["Origin"]).isdisjoint(target["Origin"])
         assert source["FlightDate"].max() < target["FlightDate"].min()
@@ -119,6 +150,10 @@ def evaluate_airports(data, estimator, columns, test_airport):
     return pd.DataFrame(scores)
 
 def file_hash(path):
+    """
+    Makes a fingerprint of a file. If the file changes, the fingerprint changes too,
+    so old results are not reused by accident.
+    """
     digest = hashlib.sha256()
     with Path(path).open("rb") as file:
         for chunk in iter(lambda: file.read(1024 * 1024), b""):
@@ -126,11 +161,19 @@ def file_hash(path):
     return digest.hexdigest()
 
 def tune_airport(data, test_airport, output_dir, data_hash):
+    """
+    Scores every setting of all three models for one test airport, with and without weather.
+    It saves each result, so an interrupted run can continue.
+
+    Inputs are the data, test airport, output dir, and the data hash.
+    Returns a dataframe with all scores.
+    """
     output_dir = Path(output_dir) / test_airport
     output_dir.mkdir(parents=True, exist_ok=True)
 
     context = {
         "data": data_hash,
+        # If this file changes, old results are not reused
         "code": file_hash(__file__),
         "versions": {
             "pandas": pd.__version__,
@@ -177,6 +220,7 @@ def tune_airport(data, test_airport, output_dir, data_hash):
                         settings=json.dumps(settings, sort_keys=True)
                     )
 
+                    # Write to a temp file first, so an interruption never leaves half a result and final files only contain full results
                     temporary = checkpoint.with_suffix(".tmp")
                     scores.to_csv(temporary, index=False)
                     temporary.replace(checkpoint)
@@ -196,6 +240,14 @@ def tune_airport(data, test_airport, output_dir, data_hash):
     return pd.concat(parts, ignore_index=True)
 
 def fit_predict_pair(data, test_data, selection, output_dir):
+    """
+    Trains both the unseen (without the test airport) and reference model
+    (with the test airport) on 2024 data. Predicts the test airport's 2025
+    flights. Also adds the constant baseline.
+
+    Inputs are the 2024 and 2025 data, the selected settings, and the output dir
+    Saves and returns the predictions.
+    """
     airport = selection["test_airport"]
     family = selection["family"]
     with_weather = selection["variant"] == "weather"
@@ -206,8 +258,10 @@ def fit_predict_pair(data, test_data, selection, output_dir):
 
     predictions = target[["FlightDate", "Origin", "DepDel15"]].copy()
     predictions["test_row_id"] = target.index
+    # Calculated without the test airport, so the baseline knows nothing about it either
     predictions["constant"] = unseen_train["DepDel15"].mean()
 
+    # Both models use the same settings, so the difference only comes from the training data
     for name, training in [
         ("unseen", unseen_train),
         ("reference", data),
@@ -228,6 +282,16 @@ def fit_predict_pair(data, test_data, selection, output_dir):
     return predictions
 
 def run_final_pair(data, test_data, selection, output_dir, data_hash, test_data_hash):
+    """
+    Loads the saved predictions if the data, code, settings, and package versions
+    are unchanged. Otherwise calls fit_predict_pair. 
+    In both cases it checks that the predictions belong to the correct flights and 
+    are valid probabilities (between 0 and 1).
+
+    Inputs are the 2024 and 2025 data, the selected settings, the output dir,
+    and the fingerprints of both data files.
+    Returns the path to the predictions file.
+    """
     signature = {
         "training_data": data_hash,
         "test_data": test_data_hash,
