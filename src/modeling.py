@@ -79,11 +79,17 @@ def make_model(family, with_weather=False):
 
     return make_pipeline(preprocessing, estimator), CATEGORICAL + numeric
 
+# The first three candidates of each model were in the first experiment. There, the
+# tree-based models always chose the last setting, so their grids were too small.
+# The candidates after that were added for the resit.
 CANDIDATES = {
     "logistic": [
         {"logisticregression__C": 0.1},
         {"logisticregression__C": 1.0},
         {"logisticregression__C": 10.0},
+        # New candidates for resit
+        {"logisticregression__C": 0.01},
+        {"logisticregression__C": 0.001},
     ],
     "forest": [
         {"randomforestclassifier__max_depth": 10,
@@ -92,11 +98,20 @@ CANDIDATES = {
          "randomforestclassifier__min_samples_leaf": 50},
         {"randomforestclassifier__max_depth": 24,
          "randomforestclassifier__min_samples_leaf": 20},
+        #  new candidates for resit
+        {"randomforestclassifier__max_depth": 32,
+         "randomforestclassifier__min_samples_leaf": 10},
     ],
     "xgboost": [
         {"xgbclassifier__max_depth": 3},
         {"xgbclassifier__max_depth": 4},
         {"xgbclassifier__max_depth": 6},
+        # new candidates for resit
+        {"xgbclassifier__max_depth": 8},
+        {"xgbclassifier__max_depth": 10},
+        {"xgbclassifier__max_depth": 12},
+        {"xgbclassifier__max_depth": 6, "xgbclassifier__n_estimators": 600},
+        {"xgbclassifier__max_depth": 6, "xgbclassifier__n_estimators": 1200},
     ],
 }
 
@@ -160,10 +175,14 @@ def file_hash(path):
             digest.update(chunk)
     return digest.hexdigest()
 
-def tune_airport(data, test_airport, output_dir, data_hash):
+def tune_airport(data, test_airport, output_dir, data_hash, families=None, first_candidate=0):
     """
     Scores every setting of all three models for one test airport, with and without weather.
     It saves each result, so an interrupted run can continue.
+
+    Changes made for resit: 
+    - With families only those models are scored.
+    - With first_candidate, the settings before that number are skipped, since their scores already exist from the first experiment
 
     Inputs are the data, test airport, output dir, and the data hash.
     Returns a dataframe with all scores.
@@ -186,10 +205,17 @@ def tune_airport(data, test_airport, output_dir, data_hash):
     parts = []
 
     for family, candidates in CANDIDATES.items():
+        if families is not None and family not in families:
+            continue
+
         for with_weather in [False, True]:
             variant = "weather" if with_weather else "flight_only"
 
             for candidate_id, settings in enumerate(candidates):
+                # Skip settings that were already scored in the first tuning run/experiment
+                if candidate_id < first_candidate:
+                    continue
+
                 estimator, columns = make_model(family, with_weather)
                 estimator.set_params(**settings)
 
