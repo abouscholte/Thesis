@@ -1,0 +1,10 @@
+test_airport,validation_airport,flights,delay_rate,average_precision,roc_auc,log_loss,family,variant,candidate_id,settings
+DEN,ATL,86517,0.1593444063016517,0.2459521089197451,0.6201738145705322,0.4376676082611084,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,CLT,54859,0.1903060573470169,0.2589350511136047,0.608208173317155,0.4951900541782379,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,DFW,77809,0.2159647341567171,0.32178404887564765,0.6368205241331713,0.5063278079032898,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,LAS,48344,0.17778835015720668,0.26316624795571675,0.6481125900394377,0.45760777592658997,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,LAX,48960,0.1479779411764706,0.20325198317007298,0.6129671361758662,0.44266632199287415,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,LGA,40373,0.14792064003170435,0.2758318584358585,0.6795069553481297,0.3958933651447296,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,ORD,70012,0.1684568359709764,0.25165867741392545,0.6387553595415635,0.44397974014282227,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,PHX,51010,0.1690452852381886,0.2516999929098148,0.6320037760774019,0.4499271810054779,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DEN,SEA,38650,0.1596895213454075,0.23918363088616473,0.625771859545224,0.4347991645336151,xgboost,weather,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"

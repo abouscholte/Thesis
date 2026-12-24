@@ -1,0 +1,29 @@
+{
+  "data": "6bbeb6ec0a2959a32b4f035cd76225317db8f7a11f55b10165bd5587a9dd9166",
+  "code": "7262b8a6a55d1e321b47e189e78bd6cd998ec63bbdb353b4cf7c477dc9da51f8",
+  "versions": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "test_airport": "CLT",
+  "family": "logistic",
+  "variant": "weather",
+  "candidate_id": 4,
+  "settings": {
+    "logisticregression__C": 0.001
+  },
+  "columns": [
+    "Reporting_Airline",
+    "Dest",
+    "Month",
+    "DayOfWeek",
+    "departure_hour",
+    "Distance",
+    "temperature",
+    "dew_point_temperature",
+    "wind_speed",
+    "visibility"
+  ]
+}

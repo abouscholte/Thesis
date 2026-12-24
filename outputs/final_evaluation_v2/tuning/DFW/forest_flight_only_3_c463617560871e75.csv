@@ -1,0 +1,10 @@
+test_airport,validation_airport,flights,delay_rate,average_precision,roc_auc,log_loss,family,variant,candidate_id,settings
+DFW,ATL,86517,0.1593444063016517,0.23282456689771533,0.6092324163552003,0.4417360707106639,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,CLT,54859,0.1903060573470169,0.2663000800142199,0.6130520369463242,0.48230408619835485,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,DEN,77513,0.1694425451214635,0.24763360027743356,0.6253186281635312,0.4551197640227338,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,LAS,48344,0.17778835015720668,0.26728537596068597,0.6492286435954551,0.4618765911807367,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,LAX,48960,0.1479779411764706,0.20383926965158633,0.606478097001681,0.429065428057623,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,LGA,40373,0.14792064003170435,0.2483889458556623,0.6516211434296653,0.41087804013387086,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,ORD,70012,0.1684568359709764,0.22601137277891337,0.605348198076624,0.4496468864515723,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,PHX,51010,0.1690452852381886,0.2506033659985335,0.6301693552526111,0.46215542732866144,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+DFW,SEA,38650,0.1596895213454075,0.22439135121869316,0.602501490914015,0.43687883227178975,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"

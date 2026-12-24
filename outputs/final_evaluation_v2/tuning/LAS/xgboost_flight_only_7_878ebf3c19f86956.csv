@@ -1,0 +1,10 @@
+test_airport,validation_airport,flights,delay_rate,average_precision,roc_auc,log_loss,family,variant,candidate_id,settings
+LAS,ATL,86517,0.1593444063016517,0.24568184090862152,0.6176100776354869,0.44128137826919556,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,CLT,54859,0.1903060573470169,0.2541067451710056,0.605562049575106,0.5100599527359009,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,DEN,77513,0.1694425451214635,0.2478149837545684,0.6247182636350941,0.45588845014572144,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,DFW,77809,0.2159647341567171,0.29732493652588726,0.6192738337207874,0.5143003463745117,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,LAX,48960,0.1479779411764706,0.20246333092266436,0.6051951198307686,0.4277779459953308,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,LGA,40373,0.14792064003170435,0.24367367502721204,0.6503160549255049,0.408113956451416,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,ORD,70012,0.1684568359709764,0.2298461424352024,0.6100715325199112,0.45245489478111267,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,PHX,51010,0.1690452852381886,0.24523973888670725,0.6261571403193102,0.47134166955947876,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+LAS,SEA,38650,0.1596895213454075,0.2203007194308774,0.5967303950344451,0.43578270077705383,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"

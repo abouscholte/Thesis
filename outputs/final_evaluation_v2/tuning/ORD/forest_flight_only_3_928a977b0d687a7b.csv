@@ -1,0 +1,10 @@
+test_airport,validation_airport,flights,delay_rate,average_precision,roc_auc,log_loss,family,variant,candidate_id,settings
+ORD,ATL,86517,0.1593444063016517,0.23306560685381122,0.608068600239134,0.4408769463042091,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,CLT,54859,0.1903060573470169,0.25726153210924974,0.6044386661363631,0.4957690784845632,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,DEN,77513,0.1694425451214635,0.2503066208370431,0.6260305332013498,0.4495511044656571,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,DFW,77809,0.2159647341567171,0.296914966144406,0.6184661960561765,0.5091691575013665,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,LAS,48344,0.17778835015720668,0.2674607282871404,0.6491253265784391,0.46231139835953683,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,LAX,48960,0.1479779411764706,0.20255771352854934,0.6029798245629272,0.42905953014900206,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,LGA,40373,0.14792064003170435,0.2381108219898023,0.6367851164897639,0.41909165162133943,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,PHX,51010,0.1690452852381886,0.24476396157000163,0.62189706155188,0.46659034698254037,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"
+ORD,SEA,38650,0.1596895213454075,0.2274658634682091,0.6079415461134526,0.43601882582811197,forest,flight_only,3,"{""randomforestclassifier__max_depth"": 32, ""randomforestclassifier__min_samples_leaf"": 10}"

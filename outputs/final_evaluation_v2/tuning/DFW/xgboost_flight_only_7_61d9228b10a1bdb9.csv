@@ -1,0 +1,10 @@
+test_airport,validation_airport,flights,delay_rate,average_precision,roc_auc,log_loss,family,variant,candidate_id,settings
+DFW,ATL,86517,0.1593444063016517,0.2456345679912334,0.6183650556717905,0.44227421283721924,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,CLT,54859,0.1903060573470169,0.26114653890596035,0.6122128905867575,0.49041029810905457,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,DEN,77513,0.1694425451214635,0.2477616158209309,0.6269613184607041,0.4572685658931732,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,LAS,48344,0.17778835015720668,0.2664483136796436,0.6491057856929486,0.4654400646686554,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,LAX,48960,0.1479779411764706,0.20622569444446343,0.6089070442262131,0.42760488390922546,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,LGA,40373,0.14792064003170435,0.24776251954337583,0.6510214119385033,0.4062075614929199,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,ORD,70012,0.1684568359709764,0.2314333964705039,0.6145690727803252,0.4487816095352173,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,PHX,51010,0.1690452852381886,0.2522538123583825,0.6323945552516665,0.46869218349456787,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
+DFW,SEA,38650,0.1596895213454075,0.22490570688214206,0.6020804820588059,0.4346506595611572,xgboost,flight_only,7,"{""xgbclassifier__max_depth"": 6, ""xgbclassifier__n_estimators"": 1200}"
