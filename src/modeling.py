@@ -101,6 +101,8 @@ CANDIDATES = {
         #  new candidates for resit
         {"randomforestclassifier__max_depth": 32,
          "randomforestclassifier__min_samples_leaf": 10},
+        {"randomforestclassifier__max_depth": 40,
+         "randomforestclassifier__min_samples_leaf": 5},
     ],
     "xgboost": [
         {"xgbclassifier__max_depth": 3},
